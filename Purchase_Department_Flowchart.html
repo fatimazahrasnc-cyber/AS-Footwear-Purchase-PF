@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purchase Department — Process Flowchart</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --raza:       #6C3FB5;
+    --raza-light: #EDE7F6;
+    --raza-mid:   #9C6DD4;
+    --shahid:     #1A56DB;
+    --shahid-light: #EBF2FF;
+    --shahid-mid: #4D7DE8;
+    --waqas:      #0D9373;
+    --waqas-light: #E6F7F2;
+    --waqas-mid:  #3EB899;
+    --numan:      #C0392B;
+    --numan-light: #FDECEB;
+    --numan-mid:  #E05C4E;
+    --amber:      #D97706;
+    --amber-light: #FFFBEB;
+    --amber-mid:  #F59E0B;
+    --bg:         #F7F6F3;
+    --surface:    #FFFFFF;
+    --ink:        #1A1A2E;
+    --ink-mid:    #4A4A6A;
+    --ink-soft:   #8888AA;
+    --border:     #E2E0F0;
+    --radius:     12px;
+    --radius-sm:  8px;
+    --shadow:     0 2px 12px rgba(30,20,80,0.08);
+    --shadow-lg:  0 8px 40px rgba(30,20,80,0.13);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    background: var(--ink);
+    color: white;
+    padding: 28px 48px 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--raza);
+  }
+  .page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .page-header .sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── Main layout ── */
+  .flowchart {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    padding: 0;
+    position: relative;
+  }
+
+  /* ── Lane ── */
+  .lane {
+    padding: 0 20px 40px;
+    position: relative;
+    border-right: 1px dashed var(--border);
+  }
+  .lane:last-child { border-right: none; }
+
+  .lane-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 16px 0 14px;
+    margin: 0 -20px 24px;
+    padding-left: 20px;
+    padding-right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid transparent;
+    backdrop-filter: blur(12px);
+  }
+  .lane-header.raza   { background: rgba(108,63,181,0.96); border-color: var(--raza);   }
+  .lane-header.shahid { background: rgba(26,86,219,0.96);  border-color: var(--shahid); }
+  .lane-header.waqas  { background: rgba(13,147,115,0.96); border-color: var(--waqas);  }
+
+  .lane-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .lane-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: white;
+    line-height: 1.2;
+  }
+  .lane-role {
+    font-size: 10.5px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 400;
+    margin-top: 2px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── Step card ── */
+  .step {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    position: relative;
+    box-shadow: var(--shadow);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .step:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0.6;
+  }
+  .step-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+  .step-desc {
+    font-size: 11.5px;
+    color: var(--ink-mid);
+    line-height: 1.5;
+  }
+  .step-accent {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+
+  /* colored variants */
+  .step.raza   { border-color: rgba(108,63,181,0.2); }
+  .step.raza   .step-accent { background: var(--raza); }
+  .step.raza   .step-num    { color: var(--raza); }
+  .step.raza   .step-title  { color: var(--raza); }
+
+  .step.shahid { border-color: rgba(26,86,219,0.2); }
+  .step.shahid .step-accent { background: var(--shahid); }
+  .step.shahid .step-num    { color: var(--shahid); }
+  .step.shahid .step-title  { color: var(--shahid); }
+
+  .step.waqas  { border-color: rgba(13,147,115,0.2); }
+  .step.waqas  .step-accent { background: var(--waqas); }
+  .step.waqas  .step-num    { color: var(--waqas); }
+  .step.waqas  .step-title  { color: var(--waqas); }
+
+  /* ── Decision card ── */
+  .decision {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 2px dashed;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    position: relative;
+    text-align: center;
+  }
+  .decision.raza   { border-color: var(--raza-mid);   background: var(--raza-light);   }
+  .decision.shahid { border-color: var(--shahid-mid); background: var(--shahid-light); }
+  .decision-icon { font-size: 18px; margin-bottom: 4px; }
+  .decision-label {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .decision.raza   .decision-label { color: var(--raza); }
+  .decision.shahid .decision-label { color: var(--shahid); }
+
+  .decision-paths {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .path-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+  .path-yes { background: #D1FAE5; color: #065F46; }
+  .path-no  { background: #FEE2E2; color: #991B1B; }
+
+  /* ── Arrow connector ── */
+  .arrow {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 20px;
+    margin: -2px 0 2px;
+    line-height: 1;
+  }
+  .arrow-label {
+    font-size: 10px;
+    color: var(--ink-soft);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  /* ── Cross-lane connector banner ── */
+  .cross-lane {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    padding: 10px 24px;
+    background: var(--surface);
+    border-top: 1px dashed var(--border);
+    border-bottom: 1px dashed var(--border);
+    gap: 12px;
+    margin: 4px 0;
+  }
+  .cross-lane-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--raza) 0%, var(--waqas) 100%);
+    border-radius: 2px;
+    position: relative;
+  }
+  .cross-lane-line::after {
+    content: '▶';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--waqas);
+    font-size: 12px;
+  }
+  .cross-lane-text {
+    font-size: 11px;
+    color: var(--ink-mid);
+    font-weight: 500;
+    white-space: nowrap;
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── Note / warning ── */
+  .note {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--amber-light);
+    border: 1.5px solid var(--amber-mid);
+    border-radius: var(--radius-sm);
+    padding: 10px 18px;
+    margin: 8px 20px;
+    font-size: 11.5px;
+    color: var(--amber);
+    font-weight: 500;
+  }
+  .note-icon { font-size: 16px; flex-shrink: 0; }
+
+  /* ── Return path note ── */
+  .return-note {
+    background: #FEF2F2;
+    border: 1.5px dashed #FCA5A5;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 11px;
+    color: #991B1B;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── Numan audit section ── */
+  .numan-section {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border-top: 3px solid var(--numan);
+    margin-top: 8px;
+  }
+  .numan-header {
+    background: var(--numan);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .numan-header h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.2;
+  }
+  .numan-header .sub {
+    font-size: 10.5px;
+    color: rgba(255,255,255,0.6);
+    font-family: 'DM Mono', monospace;
+    margin-top: 2px;
+  }
+  .numan-body {
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.2fr;
+    gap: 16px;
+    background: var(--numan-light);
+  }
+
+  .check-card {
+    background: var(--surface);
+    border: 1.5px solid rgba(192,57,43,0.2);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    transition: transform 0.18s;
+  }
+  .check-card:hover { transform: translateY(-2px); }
+  .check-icon { font-size: 22px; margin-bottom: 8px; }
+  .check-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--numan);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .check-desc {
+    font-size: 11px;
+    color: var(--ink-mid);
+    line-height: 1.5;
+  }
+
+  .report-card {
+    background: var(--amber);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow-lg);
+    color: white;
+    transition: transform 0.18s;
+  }
+  .report-card:hover { transform: translateY(-2px); }
+  .report-card h3 {
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .report-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 11px;
+    margin-bottom: 7px;
+    line-height: 1.4;
+    opacity: 0.95;
+  }
+  .report-item-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.7);
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .report-disc {
+    background: rgba(0,0,0,0.15);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 10px;
+    margin-top: 10px;
+    line-height: 1.5;
+    border-left: 3px solid rgba(255,255,255,0.5);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    font-family: 'DM Mono', monospace;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .step, .decision, .check-card, .report-card {
+    animation: fadeUp 0.4s ease both;
+  }
+  .step:nth-child(1)  { animation-delay: 0.05s; }
+  .step:nth-child(2)  { animation-delay: 0.10s; }
+  .step:nth-child(3)  { animation-delay: 0.15s; }
+  .step:nth-child(4)  { animation-delay: 0.20s; }
+  .step:nth-child(5)  { animation-delay: 0.25s; }
+  .step:nth-child(6)  { animation-delay: 0.30s; }
+  .check-card:nth-child(1) { animation-delay: 0.35s; }
+  .check-card:nth-child(2) { animation-delay: 0.40s; }
+  .check-card:nth-child(3) { animation-delay: 0.45s; }
+  .report-card             { animation-delay: 0.50s; }
+
+  /* Print */
+  @media print {
+    body { background: white; }
+    .lane-header { position: static; }
+    .step:hover, .check-card:hover, .report-card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<div class="page-header">
+  <div>
+    <h1>Purchase Department</h1>
+    <div class="sub">Process flowchart &nbsp;·&nbsp; End-to-end procurement workflow</div>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--raza)"></div> Raza — Purchaser</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--shahid)"></div> Mr. Shahid — Approver</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--waqas)"></div> Waqas — Store Manager</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--numan)"></div> Numan — Accounts</div>
+  </div>
+</div>
+
+<!-- ── Flowchart grid ── -->
+<div class="flowchart">
+
+  <!-- ══ RAZA LANE ══ -->
+  <div class="lane">
+    <div class="lane-header raza">
+      <div class="lane-avatar">👤</div>
+      <div>
+        <div class="lane-name">Raza</div>
+        <div class="lane-role">Purchaser</div>
+      </div>
+    </div>
+
+    <!-- Decision: New item? -->
+    <div class="decision raza">
+      <div class="decision-icon">◆</div>
+      <div class="decision-label">New inventory item needed?</div>
+      <div class="decision-paths">
+        <span class="path-badge path-yes">YES → add item first</span>
+        <span class="path-badge path-no">NO → skip</span>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- Step 1 -->
+    <div class="step raza">
+      <div class="step-accent"></div>
+      <div class="step-num">Step 01</div>
+      <div class="step-title">Create Purchase Order</div>
+      <div class="step-desc">Raza prepares the PO in the software system. If a new inventory item is required, it is also added at this stage.</div>
+    </div>
+
+    <div class="arrow-label">↓ &nbsp; sent to Mr. Shahid for approval</div>
+
+    <!-- Empty space while approval happens in Shahid lane -->
+    <div style="height: 220px; display:flex; align-items:center; justify-content:center;">
+      <div style="width:1px; height:100%; border-left: 2px dashed rgba(108,63,181,0.2); margin: 0 auto;"></div>
+    </div>
+
+    <!-- Return path note -->
+    <div class="return-note">
+      <span>↩</span>
+      <span>If PO is <strong>rejected</strong> by Mr. Shahid, it is returned to Raza for revision and resubmission.</span>
+    </div>
+
+    <!-- Step 2 (after approval) -->
+    <div class="step raza">
+      <div class="step-accent"></div>
+      <div class="step-num">Step 03</div>
+      <div class="step-title">Purchasing Done</div>
+      <div class="step-desc">Once the PO is approved, Raza proceeds to place the order and purchase from the supplier.</div>
+    </div>
+
+    <div class="arrow-label">↓ &nbsp; stock dispatched by supplier</div>
+  </div>
+
+  <!-- ══ MR. SHAHID LANE ══ -->
+  <div class="lane">
+    <div class="lane-header shahid">
+      <div class="lane-avatar">👔</div>
+      <div>
+        <div class="lane-name">Mr. Shahid</div>
+        <div class="lane-role">Business Partner</div>
+      </div>
+    </div>
+
+    <!-- Spacer to align with Raza's decision+PO -->
+    <div style="height: 148px;"></div>
+
+    <!-- Step 2: Approval -->
+    <div class="step shahid">
+      <div class="step-accent"></div>
+      <div class="step-num">Step 02</div>
+      <div class="step-title">PO Review &amp; Approval</div>
+      <div class="step-desc">Mr. Shahid reviews the Purchase Order in the software and provides formal approval before any purchasing can proceed.</div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- Decision: Approved? -->
+    <div class="decision shahid">
+      <div class="decision-icon">◆</div>
+      <div class="decision-label">PO Approved?</div>
+      <div class="decision-paths">
+        <span class="path-badge path-yes">YES → Raza purchases</span>
+        <span class="path-badge path-no">NO → back to Raza</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ WAQAS LANE ══ -->
+  <div class="lane">
+    <div class="lane-header waqas">
+      <div class="lane-avatar">📦</div>
+      <div>
+        <div class="lane-name">Waqas</div>
+        <div class="lane-role">Store Manager</div>
+      </div>
+    </div>
+
+    <!-- Spacer to align with steps 1-3 happening in other lanes -->
+    <div style="height: 370px; display:flex; align-items:center; justify-content:center;">
+      <div style="text-align:center; color: var(--ink-soft);">
+        <div style="font-size:28px; margin-bottom:8px;">🏪</div>
+        <div style="font-size:10.5px; font-family:'DM Mono',monospace; line-height:1.6;">Awaiting stock<br>from supplier</div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step waqas">
+      <div class="step-accent"></div>
+      <div class="step-num">Step 04</div>
+      <div class="step-title">Stock Received</div>
+      <div class="step-desc">Waqas physically receives the goods at the store once they arrive from the supplier.</div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- Step 5 -->
+    <div class="step waqas">
+      <div class="step-accent"></div>
+      <div class="step-num">Step 05</div>
+      <div class="step-title">Create Purchase Invoice</div>
+      <div class="step-desc">Waqas copies the approved Purchase Order to create a new Purchase Invoice in the system, against which the received stock is recorded.</div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- Step 6 -->
+    <div class="step waqas">
+      <div class="step-accent"></div>
+      <div class="step-num">Step 06</div>
+      <div class="step-title">Print &amp; File Invoice</div>
+      <div class="step-desc">Waqas prints the system-generated purchase invoice and attaches it with the physical bill received from the supplier in the records file.</div>
+    </div>
+
+  </div>
+
+  <!-- ══ RATE WARNING (full width) ══ -->
+  <div class="note">
+    <span class="note-icon">⚠️</span>
+    <span><strong>Important:</strong> The rate on the Purchase Invoice must match the <strong>actual supplier bill rate</strong> — not necessarily the rate originally estimated on the Purchase Order.</span>
+  </div>
+
+  <!-- ══ NUMAN AUDIT SECTION ══ -->
+  <div class="numan-section">
+    <div class="numan-header">
+      <div class="lane-avatar" style="background:rgba(255,255,255,0.15); font-size:20px;">🔍</div>
+      <div>
+        <h2>Numan — Accounts Department</h2>
+        <div class="sub">Daily audit, verification &amp; reporting across all roles</div>
+      </div>
+    </div>
+    <div class="numan-body">
+
+      <div class="check-card">
+        <div class="check-icon">🏷️</div>
+        <div class="check-title">Item Setup Check</div>
+        <div class="check-desc">Verifies that the inventory item was created correctly in the system by Raza, with accurate details and classification.</div>
+      </div>
+
+      <div class="check-card">
+        <div class="check-icon">⚖️</div>
+        <div class="check-title">Quantity &amp; Rate Check</div>
+        <div class="check-desc">Confirms that quantity and rate on the Purchase Invoice match the corresponding Purchase Order — any deviation is flagged.</div>
+      </div>
+
+      <div class="check-card">
+        <div class="check-icon">✅</div>
+        <div class="check-title">PO Approval Check</div>
+        <div class="check-desc">Ensures every purchase was made strictly against a formally approved Purchase Order, with no unapproved procurement.</div>
+      </div>
+
+      <div class="report-card">
+        <h3>📊 Daily PO Report</h3>
+        <div class="report-item">
+          <div class="report-item-dot"></div>
+          <span><strong>Pending POs</strong> — all open Purchase Orders awaiting completion</span>
+        </div>
+        <div class="report-item">
+          <div class="report-item-dot"></div>
+          <span><strong>Completed POs</strong> — fulfilled orders with full audit trail</span>
+        </div>
+        <div class="report-item">
+          <div class="report-item-dot"></div>
+          <span><strong>Discrepancy Report</strong> — included with completed orders</span>
+        </div>
+        <div class="report-disc">
+          ⚠ Flags all cases where the <strong>invoice price was higher</strong> than the original approved PO price — shared daily by Numan.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Purchase Department Process Flowchart &nbsp;·&nbsp; Roles: Raza · Mr. Shahid · Waqas · Numan
+</div>
+
+</body>
+</html>
